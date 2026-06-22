@@ -1,6 +1,6 @@
 class Student:
 
-    def _init_(self, name, surname, gender):
+    def __init__(self, name, surname, gender):
         self.name = name
         self.surname = surname
         self.gender = gender
@@ -13,7 +13,7 @@ class Student:
 
 class Mentor:
 
-    def _init_(self, name, surname):
+    def __init__(self, name, surname):
         self.name = name
         self.surname = surname
         self.courses_attached = []
@@ -25,6 +25,15 @@ class Mentor:
             else:
                 student.grades[course] = [grade]
         student.grades[course] = [grade]
+
+class Lecturer(Mentor):
+    def __init__(self, name, surname):
+        super().__init__(name, surname)
+
+
+class Reviewer(Mentor):
+    def __init__(self, name, surname):
+        super().__init__(name, surname)
 
 
 best_student = Student('Rouy', 'Eman', 'your_gender')
@@ -42,3 +51,10 @@ cool_mentor.courses_attached += ['Python']
 print(cool_mentor.courses_attached)
 cool_mentor.rate_hw(best_student, 'Python', 10)
 print(best_student.grades)
+
+lecturer = Lecturer('Иван', 'Иванов')
+reviewer = Reviewer('Пётр', 'Петров')
+print(isinstance(lecturer, Mentor)) # True
+print(isinstance(reviewer, Mentor)) # True
+print(lecturer.courses_attached)    # []
+print(reviewer.courses_attached)    # []
