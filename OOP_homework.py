@@ -1,9 +1,16 @@
-def avarenge_score(grades: list[float]) -> float:
-
-    if all(isinstance(x, (int, float)) for x in grades): 
-        return sum(grades)/len(grades)
+def avarenge_score(grades: list[float]| dict) -> float:
+    score_list = list()
+        
+    if isinstance(grades, dict):
+        for grades_list in grades.values():
+            score_list += grades_list
     else:
-        return sum(x for x in grades if isinstance(x, (int, float)))/len(grades)
+        score_list += grades
+
+    if all(isinstance(x, (int, float)) for x in score_list): 
+        return sum(score_list)/len(score_list)
+    else:
+        return sum(x for x in score_list if isinstance(x, (int, float)))/len(score_list)
 
 
 class Student:
@@ -17,11 +24,7 @@ class Student:
         self.grades = {}
 
     def __str__(self):
-        avr_score = 0
-        score_list = list()
-        for grades in self.grades.values():
-            score_list += grades
-        avr_score = avarenge_score(score_list)
+        avr_score = avarenge_score(self.grades)
 
         return f"Имя: {self.name}\n\
 Фамилия: {self.surname}\n\
@@ -63,11 +66,7 @@ class Lecturer(Mentor):
         self.grades = {}
 
     def __str__(self):
-        avr_score = 0
-        score_list = list()
-        for grades in self.grades.values():
-            score_list += grades
-        avr_score = avarenge_score(score_list)
+        avr_score = avarenge_score(self.grades)
 
         return f"Имя: {self.name}\n\
 Фамилия: {self.surname}\n\
@@ -80,6 +79,10 @@ class Reviewer(Mentor):
     def __str__(self):
         return f"Имя: {self.name}\n\
 Фамилия: {self.surname}"
+
+def comparing_person(person: Student | Lecturer):
+    return avarenge_score(person.grades)
+
 
 best_student = Student('Rouy', 'Eman', 'your_gender')
 best_student.finished_courses += ['Git']
