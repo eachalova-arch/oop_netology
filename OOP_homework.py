@@ -7,7 +7,10 @@ def avarenge_score(grades: list[float]| dict) -> float:
     else:
         score_list += grades
 
-    if all(isinstance(x, (int, float)) for x in score_list): 
+    if len(score_list) == 0:
+        return 0
+    
+    if all(isinstance(x, (int, float)) for x in score_list):     
         return sum(score_list)/len(score_list)
     else:
         return sum(x for x in score_list if isinstance(x, (int, float)))/len(score_list)
@@ -80,8 +83,23 @@ class Reviewer(Mentor):
         return f"Имя: {self.name}\n\
 Фамилия: {self.surname}"
 
-def comparing_person(person: Student | Lecturer):
+def comparing_person(person: Student | Lecturer) -> float:
     return avarenge_score(person.grades)
+
+
+def avarenge_students_score(students, course) -> float:
+    grades = list()
+    for student in students:
+        if isinstance(student, Student):
+            grades += student.grades.get(course)
+    return avarenge_score(grades)
+
+def avarenge_lecturers_score(lecturers, course) -> float:
+    grades = list()
+    for lecturer in lecturers:
+        if isinstance(lecturer, Lecturer):
+            grades += lecturer.grades.get(course)
+    return avarenge_score(grades)
 
 
 best_student = Student('Rouy', 'Eman', 'your_gender')
@@ -134,3 +152,13 @@ some_student.finished_courses += ['Введение в программиров�
 some_student.grades['Git'] = [10, 10, 9, 10, 10]
 some_student.grades['Python'] = [10, 10]
 print(some_student)
+
+if comparing_person(best_student) == comparing_person(some_student):
+    print("It is the best student")
+elif comparing_person(best_student) > comparing_person(some_student):
+    print("It is not the best student")
+elif comparing_person(best_student) < comparing_person(some_student):
+    print("best_student is not the best student")    
+
+print(avarenge_students_score([best_student, some_student], 'Python'))
+print(avarenge_lecturers_score([lecturer, some_lecturer], 'Python'))
